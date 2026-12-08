@@ -111,6 +111,10 @@ You can ask for help in the [Plugin Forum](https://wordpress.org/support/plugin/
 -   The state deduced from the postcode now respects the postcode ranges of Roraima and of the area around the Federal District in Goiás, which used to be read as Amazonas and Federal District.
 -   The free shipping progress bar no longer treats other plugins' failures as its own: the script stops re-throwing Store API rejections, and when the cart request fails it keeps the last valid state instead of showing "An unknown error occurred".
 
+= 3.0.8 =
+
+-   Calculating shipping on the product page no longer replaces the logged-in customer's cart. If something inside the calculation recalculated the totals (a third-party shipping method) or the calculation failed, the simulated `simulated_*` item was written to the session in place of the real cart, and the customer returned to a cart holding only the page product. The cart is now saved and restored in both calculators, including when the calculation throws.
+
 = 3.0.7 =
 
 -   The free shipping progress bar no longer treats other plugins' failures as its own: the script stops re-throwing Store API rejections, and when the cart request fails it keeps the last valid state instead of showing "An unknown error occurred".
