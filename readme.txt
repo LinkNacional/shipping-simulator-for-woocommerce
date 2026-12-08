@@ -2,7 +2,7 @@
 Contributors: linknacional, luizbills
 Donate link: https://linknacional.com.br/
 Tags: woocommerce, shipping simulator, simulador de frete, calculadora de frete, product page
-Stable tag: 3.0.7
+Stable tag: 3.0.8
 Requires at least: 6.0
 Requires PHP: 8.2
 Tested up to: 7.1
@@ -85,6 +85,10 @@ You can ask for help in the [Plugin Forum](https://wordpress.org/support/plugin/
 12. Postcode (CEP) calculator component layout
 
 == Changelog ==
+
+= 3.0.8 =
+
+-   Calculating shipping on the product page no longer replaces the logged-in customer's cart. If something inside the calculation recalculated the totals (a third-party shipping method) or the calculation failed, the simulated `simulated_*` item was written to the session in place of the real cart, and the customer returned to a cart holding only the page product. The cart is now saved and restored in both calculators, including when the calculation throws.
 
 = 3.0.7 =
 

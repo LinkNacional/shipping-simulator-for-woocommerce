@@ -632,11 +632,20 @@ final class Calculadora_Api {
 
 		$shipping = WC()->shipping();
 		$shipping->load_shipping_methods();
-		Calculadora_Frete::$is_product_address_calculation = true;
-		$calculated_package = $shipping->calculate_shipping_for_package( $package, 0 );
-		Calculadora_Frete::$is_product_address_calculation = false;
 
-		WC()->cart->cart_contents = $original_cart_contents;
+		// O carrinho simulado não pode chegar à sessão do cliente: qualquer
+		// recálculo de totais (ou exceção) dentro da janela persistiria o item
+		// `simulated_*` no lugar do carrinho real (issue #129).
+		$guard = Cart_Session_Guard::start();
+
+		try {
+			Calculadora_Frete::$is_product_address_calculation = true;
+			$calculated_package = $shipping->calculate_shipping_for_package( $package, 0 );
+		} finally {
+			Calculadora_Frete::$is_product_address_calculation = false;
+			WC()->cart->cart_contents = $original_cart_contents;
+			$guard->stop();
+		}
 
 		$shipping_rates     = [];
 		$currency_symbol    = get_woocommerce_currency_symbol();
