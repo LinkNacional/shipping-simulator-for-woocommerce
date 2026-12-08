@@ -120,18 +120,24 @@ final class Shipping_Package {
 		// sync the cart contents and totals
 		$this->modify_cart_info();
 
+		// O carrinho simulado não pode chegar à sessão do cliente (issue #129).
+		$guard = Cart_Session_Guard::start();
+
 		add_filter( 'option_woocommerce_shipping_cost_requires_address', '__return_false', 999 );
 
-		// calculate
-		$result = $wc_shipping->calculate_shipping( [ $this->package ] );
+		try {
+			// calculate
+			$result = $wc_shipping->calculate_shipping( [ $this->package ] );
+		} finally {
+			remove_filter( 'option_woocommerce_shipping_cost_requires_address', '__return_false', 999 );
 
-		remove_filter( 'option_woocommerce_shipping_cost_requires_address', '__return_false', 999 );
+			// restore the cart contents and totals
+			$this->restore_cart_info();
+			$guard->stop();
 
-		// restore the cart contents and totals
-		$this->restore_cart_info();
-
-		// restore the WC_Shipping::packages
-		$wc_shipping->packages = $original_shipping_packages;
+			// restore the WC_Shipping::packages
+			$wc_shipping->packages = $original_shipping_packages;
+		}
 
 		// get the results
 		$rates = h::get( $result[0]['rates'], [] );
