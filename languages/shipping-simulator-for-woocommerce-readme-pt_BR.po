@@ -320,6 +320,52 @@ msgstr ""
 "linknacional.com.br/</a>"
 
 #. Found in changelog header.
+msgid "3.0.8"
+msgstr "3.0.8"
+
+#. Found in changelog list item.
+msgid ""
+"Calculating shipping on the product page no longer replaces the "
+"logged-in customer's cart. If something inside the calculation "
+"recalculated the totals (a third-party shipping method) or the "
+"calculation failed, the simulated `simulated_*` item was written to "
+"the session in place of the real cart, and the customer returned to a "
+"cart holding only the page product. The cart is now saved and restored "
+"in both calculators, including when the calculation throws."
+msgstr ""
+"Calcular o frete na página do produto não substitui mais o carrinho do "
+"cliente logado. Se algo dentro do cálculo recalculasse os totais "
+"(método de frete de terceiro) ou o cálculo falhasse, o item simulado "
+"`simulated_*` era gravado na sessão no lugar do carrinho real, e o "
+"cliente voltava ao carrinho só com o produto da página. O carrinho "
+"agora é guardado e restaurado nas duas calculadoras, inclusive quando "
+"o cálculo lança exceção."
+
+#. Found in changelog header.
+msgid "3.0.7"
+msgstr "3.0.7"
+
+#. Found in changelog list item.
+msgid ""
+"The free shipping progress bar no longer treats other plugins' "
+"failures as its own: the script stops re-throwing Store API "
+"rejections, and when the cart request fails it keeps the last valid "
+"state instead of showing \"An unknown error occurred\"."
+msgstr ""
+"A barra de progresso de frete grátis deixa de tratar falhas de outros "
+"plugins como erro próprio: o script não repassa mais a rejeição da "
+"Store API e, quando a consulta do carrinho falha, mantém o último "
+"estado válido em vez de exibir \"Um erro desconhecido ocorreu\"."
+
+#. Found in changelog header.
+msgid "3.0.6"
+msgstr "3.0.6"
+
+#. Found in changelog header.
+msgid "3.0.5"
+msgstr "3.0.5"
+
+#. Found in changelog header.
 msgid "3.0.4"
 msgstr "3.0.4"
 
