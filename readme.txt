@@ -111,6 +111,17 @@ You can ask for help in the [Plugin Forum](https://wordpress.org/support/plugin/
 -   The state deduced from the postcode now respects the postcode ranges of Roraima and of the area around the Federal District in Goiás, which used to be read as Amazonas and Federal District.
 -   The free shipping progress bar no longer treats other plugins' failures as its own: the script stops re-throwing Store API rejections, and when the cart request fails it keeps the last valid state instead of showing "An unknown error occurred".
 
+= 3.0.7 =
+
+-   The free shipping progress bar no longer treats other plugins' failures as its own: the script stops re-throwing Store API rejections, and when the cart request fails it keeps the last valid state instead of showing "An unknown error occurred".
+
+= 3.0.6 =
+
+-   On the classic cart (shortcode), the postcode now always fills the shipping state, even when the postcode lookup service is unavailable. Before, the calculation could run without the state and the cart showed "No shipping options were found for XXXXX-XXX" for any postcode.
+-   Postcode lookups are now cached, so repeated shipping calculations no longer depend on the external service on every request.
+-   An unknown postcode now shows a clear message ("check the number and try again") instead of only an empty shipping result.
+-   The state deduced from the postcode now respects the postcode ranges of Roraima and of the area around the Federal District in Goiás, which used to be read as Amazonas and Federal District.
+
 = 3.0.5 =
 
 -   Options that are locked by a dependency (e.g. "Free shipping only" with the minimum-amount free shipping turned off) no longer keep the old value stored — the lock is now visual only, so what the screen shows is what gets saved.
