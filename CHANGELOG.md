@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file.
 
+## 3.0.8 - 2026-12-08
+
+[Source code changes](https://github.com/LinkNacional/shipping-simulator-for-woocommerce/compare/3.0.7...3.0.8)
+
+-   Calcular o frete na página do produto não substitui mais o carrinho do cliente logado. Se algo dentro da cotação recalculasse os totais (método de frete de terceiro) ou o cálculo falhasse, o item simulado `simulated_*` era gravado na sessão no lugar do carrinho real, e o cliente voltava ao carrinho só com o produto da página. O carrinho agora é guardado e restaurado nas duas calculadoras, inclusive quando o cálculo lança exceção.
+
 ## 3.0.7 - 2026-11-25
 
 [Source code changes](https://github.com/LinkNacional/shipping-simulator-for-woocommerce/compare/3.0.6...3.0.7)
